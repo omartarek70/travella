@@ -1373,3 +1373,51 @@
     border-radius: 50%;
     
 }
+/* ---------- Phone fixes, 13 Dec 2026 ---------- */
+
+/* The bare `.active` rule above also caught the current menu link, so on a phone
+   the open menu showed a solid blue block where "Home" should be. Scope it out
+   of the collapsed menu only; desktop keeps its underline. */
+@media (max-width: 991.98px) {
+    .navbar-light .navbar-nav .nav-link.active {
+        background-color: transparent;
+    }
+}
+
+/* Destination filter pills: six pills at a fixed 15% width overlapped each other
+   and ran past the screen edge. Let them size to their text and wrap as a row. */
+@media (max-width: 575.98px) {
+    .button {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 14px;
+    }
+
+    .butt {
+        width: auto;
+        flex: 0 0 auto;
+        font-size: 14px;
+        padding: 6px 16px;
+        line-height: 1.6;
+    }
+}
+
+/* Destination cards: three fixed columns of 250px rows turned each photo into a
+   narrow sliver on a phone. One card per row at a normal photo height instead. */
+@media (max-width: 767.98px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: 230px;
+        gap: 14px;
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .gallery-item.big {
+        grid-column: auto;
+        grid-row: auto;
+        height: 230px;
+    }
+}
