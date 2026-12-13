@@ -1385,16 +1385,17 @@
 }
 
 /* Destination filter pills: six pills at a fixed 15% width overlapped each other
-   and ran past the screen edge. Let them size to their text and wrap as a row. */
+   and ran past the screen edge. Scoped to the destination section, they size to
+   their text and wrap as rows. */
 @media (max-width: 575.98px) {
-    .button {
+    .destination .button {
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
         padding: 0 14px;
     }
 
-    .butt {
+    .destination .butt {
         width: auto;
         flex: 0 0 auto;
         font-size: 14px;
@@ -1404,20 +1405,36 @@
 }
 
 /* Destination cards: three fixed columns of 250px rows turned each photo into a
-   narrow sliver on a phone. One card per row at a normal photo height instead. */
+   sliver on a phone, and the 300px min-height on the images pushed them out of
+   their rows and over the section below. Scoped to the destination grid only:
+   one card per row at a fixed photo height, nothing else on the page touched. */
 @media (max-width: 767.98px) {
-    .gallery {
+    /* The section carries a fixed 1000px height for the desktop two-row grid, so
+       a one-per-row stack overflowed it and covered the tours section below.
+       Let it grow with its content on phones. */
+    .destination {
+        height: auto;
+        padding-bottom: 50px;
+    }
+
+    .destination .gallery {
         grid-template-columns: 1fr;
         grid-template-rows: none;
-        grid-auto-rows: 230px;
+        grid-auto-rows: auto;
         gap: 14px;
         width: 92%;
         margin: 40px auto;
     }
 
-    .gallery-item.big {
+    .destination .gallery .gallery-item,
+    .destination .gallery-item.big {
         grid-column: auto;
         grid-row: auto;
+        height: auto;
+    }
+
+    .destination .gallery .gallery-item img {
+        min-height: 0;
         height: 230px;
     }
 }
