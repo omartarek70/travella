@@ -1438,3 +1438,38 @@
         height: 230px;
     }
 }
+
+/* Top bar on phones: five social icons plus Register / Login / My Dashboard need
+   more width than a phone has, so the row overflowed and the whole page scrolled
+   sideways. Let the bar wrap onto two centred rows and shrink the icon discs a
+   little; every icon and both links stay visible. */
+@media (max-width: 767.98px) {
+    .topbar {
+        flex-wrap: wrap;
+        justify-content: center !important;
+        row-gap: 8px;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px !important;
+    }
+
+    .social-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    /* Service cards size themselves to their content, so on a narrow screen they
+       came out wider than their column and pushed the page sideways. Fill the
+       column instead; the card's own styling is unchanged. */
+    .services .service-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
